@@ -1,6 +1,7 @@
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 import express, { Response } from 'express';
+import { connectDB } from './db';
 import {
   globalErrorHandler,
   routeNotFoundErrorHandler,
@@ -13,8 +14,8 @@ const app = express();
 const port = process.env.PORT || 8000;
 
 (async () => {
-  // Connect to MongoDB
-  // await connectDB();
+  // Connect to Database
+  await connectDB();
 
   // Middleware
   app.use(express.json());
